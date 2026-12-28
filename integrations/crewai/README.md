@@ -2,6 +2,11 @@
 
 DeepKeep AI Firewall integration for CrewAI native guardrails and execution hooks.
 
+**Unreleased safety behavior:** incomplete redact/modify decisions block, even
+when transport errors are configured fail-open. Empty replacements are valid.
+Hooks block input replacement across multiple messages rather than applying an
+aggregate replacement only to the last message.
+
 This package is designed as an external CrewAI integration, not a patch to `crewai_tools`. It follows CrewAI's native extension points:
 
 - `Task.guardrail` / `Task.guardrails` for task output validation and retry feedback.

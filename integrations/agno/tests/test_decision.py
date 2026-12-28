@@ -32,7 +32,7 @@ def test_decision_uses_latest_modified_item():
     assert decision.should_replace
 
 
-def test_decision_falls_back_to_inputs_content():
+def test_decision_does_not_trust_echoed_inputs_as_replacement():
     result = {
         "verbosity": [{"details": {"guardrail_action": "modify"}}],
         "inputs": [{"content": "fallback"}],
@@ -40,7 +40,9 @@ def test_decision_falls_back_to_inputs_content():
 
     decision = decision_from_response(result)
 
-    assert decision.modified_content == "fallback"
+    assert not decision.allowed
+    assert decision.action == "block"
+    assert decision.modified_content is None
 
 
 def test_decision_records_unsupported_action():

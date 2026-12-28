@@ -1,5 +1,27 @@
 # Upstream Link Updates
 
+## Current Status (2026-12-28)
+
+This summary supersedes the historical submission notes below.
+
+| Item | Current state |
+| --- | --- |
+| Agentgateway | Website PR #1475 merged; all four live guides verified. Legacy repository subsequently archived; authenticated post-archive image pull/health check passed. |
+| Strands | Catalog PR #5852 merged 2026-12-07; live monorepo repository/guide links verified 2026-12-11. Standalone repository archived with approval. |
+| Open WebUI | Listing's Repository link is on the monorepo. Embedded filter remains the historical 0.1.1; 0.1.2 safety changes are prepared but not published. |
+| n8n | Permanently standalone. User reported sending the standalone catalog correction; no duplicate was sent here. Live catalog verification remains pending. |
+| Agno overview | PR #760 remains open; [review follow-up](https://github.com/agno-agi/docs/pull/760#issuecomment-8141981423) posted. |
+| Portkey | PR #1701 remains open; [review follow-up](https://github.com/Portkey-AI/gateway/pull/1701#issuecomment-8141981954) posted. Historical local validation was not represented as a fresh run. |
+| Dify | 0.1.16 PR #2900 is merged. Its package identifies `Deepkeepai/dify-plugins`, not this monorepo, as source. A [classification follow-up](https://github.com/langgenius/dify-plugins/pull/2900#issuecomment-8141982458) was posted; no maintainer answer is claimed. Keep the fork active. |
+| Mozilla any-guardrail | PR #265 remains a draft; [scope follow-up](https://github.com/mozilla-ai/any-guardrail/issues/264#issuecomment-8141983062) posted. Scope agreement, contract/live verification, and full validation are still prerequisites. |
+| Pipedream | PR #21735 contains fix commit `3d4abe2e84435295303671071d6495187deb3e46`; 72 local tests and targeted lint passed. No publication is claimed. |
+
+The user selected PR preparation only. See
+[GUARDRAIL_HARDENING.md](GUARDRAIL_HARDENING.md) for prepared source versions and
+the Open WebUI listing checklist. Existing releases/installations are unchanged.
+
+## Historical Submission Notes
+
 The GitHub submissions below were opened on 2026-11-05. Agentgateway subsequently
 merged, and all four published guide versions were verified with the new source
 link; Strands is still awaiting review. Replacement directory URLs returned

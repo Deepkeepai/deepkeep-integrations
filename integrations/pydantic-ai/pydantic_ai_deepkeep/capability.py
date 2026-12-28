@@ -17,7 +17,7 @@ class DeepKeepBlockedError(RuntimeError):
         if decision.unsupported_action:
             message = f"DeepKeep returned unsupported guardrail action: {decision.unsupported_action}"
         else:
-            message = decision.reason
+            message = decision.block_reason
         super().__init__(message)
         self.decision = decision
         self.phase = phase
@@ -72,7 +72,8 @@ class DeepKeepGuardrail(AbstractCapability[Any]):
 
         _raise_if_blocked(decision, phase="pre")
         if decision.should_replace:
-            return replace(request_context, messages=_replace_last_text(request_context.messages, decision.modified_content or text))
+            _require_single_text_part(request_context.messages, phase="pre")
+            return replace(request_context, messages=_replace_last_text(request_context.messages, decision.modified_content))
         return request_context
 
     async def after_model_request(
@@ -103,13 +104,25 @@ class DeepKeepGuardrail(AbstractCapability[Any]):
 
         _raise_if_blocked(decision, phase="post")
         if decision.should_replace:
-            return _replace_response_text(response, decision.modified_content or text)
+            _require_single_text_part([response], phase="post")
+            return _replace_response_text(response, decision.modified_content)
         return response
 
 
 def _raise_if_blocked(decision: DeepKeepDecision, *, phase: str) -> None:
-    if decision.unsupported_action or decision.action == "block":
+    if not decision.allowed:
         raise DeepKeepBlockedError(decision, phase=phase)
+
+
+def _require_single_text_part(messages: list[Any], *, phase: str) -> None:
+    # A single aggregate replacement cannot be mapped safely across history,
+    # multiple text parts, or multimodal/list-valued prompt parts.
+    parts = [part for message in messages for part in getattr(message, "parts", []) or []]
+    if len(parts) != 1 or not isinstance(getattr(parts[0], "content", None), str):
+        raise DeepKeepBlockedError(
+            DeepKeepDecision(action="block", reason="Cannot safely map DeepKeep replacement across multiple content parts."),
+            phase=phase,
+        )
 
 
 def _text_from_messages(messages: list[Any]) -> str:

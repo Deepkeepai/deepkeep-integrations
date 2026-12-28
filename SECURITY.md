@@ -43,6 +43,16 @@ vulnerabilities were in that snapshot's development dependency graph. These are
 historical findings, not current-tree dependencies or a fresh standalone audit.
 Do not confuse a clean secret scan with a clean dependency audit.
 
+Unpublished guardrail safety changes and prepared patch versions are documented
+in [GUARDRAIL_HARDENING.md](docs/GUARDRAIL_HARDENING.md). Existing published
+packages, images, and installed filter copies do not automatically receive them.
+
+The post-exclusion GitHub Dependabot audit found zero open alerts and 27 alerts
+marked `fixed`. All 27 reference the removed `integrations/n8n/package-lock.json`
+and were marked fixed on 2026-11-12 immediately after the exclusion merged.
+This reflects removal from the monorepo, not dependency upgrades or remediation
+in standalone n8n. It is not a complete dependency or application security audit.
+
 Six Python pytest suites passed all 63 tests on Python 3.12 and four Python
 packages built during migration validation. These checks do not establish a
 security guarantee, complete runtime coverage, or a supported-version matrix.
@@ -61,8 +71,10 @@ installations were verified. The last three deployment reviews were submitted
 through the CLI at the owner's explicit request. Agentgateway image 0.1.0 was
 subsequently published with matching authenticated digests and passed a separate
 read-only, network-isolated container health check. Agno's old publisher is
-disabled; Agentgateway's old CI no longer logs in or pushes, but tests/builds
-remain active. No npm publication occurred here.
+disabled; Agentgateway's old CI was changed to retain tests/builds without registry
+login or image pushes before its repository was subsequently archived. A
+post-archive authenticated image pull and isolated health check passed; see
+[retirement status](docs/LEGACY_RETIREMENT.md). No npm publication occurred here.
 The approved five-repository retirement batch is now archived read-only, with
 Kong still private and source heads unchanged. Archival is not token revocation
 or licensed gateway validation; see [retirement status](docs/LEGACY_RETIREMENT.md).

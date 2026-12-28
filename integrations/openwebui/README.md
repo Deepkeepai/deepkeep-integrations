@@ -5,10 +5,12 @@ Native Open WebUI Filter Function for DeepKeep AI Firewall using the DeepKeep v3
 Source: [integrations/openwebui](https://github.com/Deepkeepai/deepkeep-integrations/tree/main/integrations/openwebui).
 
 Community listing: [DeepKeep AI Firewall](https://openwebui.com/posts/11544def-a732-4f5a-bb04-8df2e9fedd7e).
-Its embedded version 0.1.1 was verified to match this directory's filter source.
+Its embedded version 0.1.1 was verified to match the historical pre-hardening filter
+source. The working-tree safety changes are not yet published to that listing;
+existing installed filter copies must be updated after a new version is released.
 Its repository link now points here. The historical
 [v0.1.1 release](https://github.com/Deepkeepai/openwebui-deepkeep/releases/tag/v0.1.1)
-remains the correct Release URL; no replacement filter release was needed.
+remains the historical Release URL; it does not contain the unreleased safety changes.
 
 ```bash
 git clone https://github.com/Deepkeepai/deepkeep-integrations.git

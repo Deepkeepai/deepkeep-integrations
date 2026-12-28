@@ -2,6 +2,12 @@
 
 DeepKeep AI Firewall custom guardrails for Pydantic AI.
 
+**Unreleased safety behavior:** empty-string replacements remain empty, and
+incomplete redact/modify decisions block. Replacement requires exactly one
+string-valued content part in the evaluated scope. Multi-message, multi-part,
+list-valued, or mixed text/tool-call replacements block rather than retaining
+unmapped original content.
+
 This package follows Pydantic AI's native custom capability extension point. Add `DeepKeepGuardrail` to an `Agent` with `capabilities=[...]` to check input before a model request and output after a model response.
 
 ## Installation

@@ -4,6 +4,11 @@ Strands Agents hook provider for the [DeepKeep AI Firewall](https://deepkeep.ai/
 
 DeepKeep runs before a Strands invocation reaches the model and after the model returns. It can block unsafe content, pass safe content through, and apply redacted or modified text returned by DeepKeep.
 
+**Unreleased safety behavior:** block/replacement decisions replace the entire
+selected message content; original later text blocks and tool-use blocks are not
+retained. Empty replacements are valid. Malformed decisions and redact/modify
+decisions without explicit modified text block; echoed input is not a replacement.
+
 ## Installation
 
 ```bash
