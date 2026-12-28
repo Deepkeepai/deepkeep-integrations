@@ -15,7 +15,7 @@ updated automatically. See [release evidence](RELEASES.md#security-releases--202
 
 The four Python releases are on their existing PyPI projects. Agentgateway 0.1.1
 and `latest` were published after unused-version preflight. Open WebUI 0.1.2 is
-available as a GitHub release asset; its marketplace listing remains unchanged.
+available as a GitHub release asset and in the existing marketplace listing.
 
 ## Decision Handling
 
@@ -60,8 +60,8 @@ point to approved commit `5d24cb848ae05cf1da59a276f7a797aec7b3c973`; historical
 tags were not moved. The publishing gate is restored to `false`.
 
 1. Upgrade installed packages, deployed images, and copied filter functions.
-2. Update the existing Open WebUI marketplace's embedded filter, not just its
-   repository link, after signing in privately as its original publisher.
+2. The existing Open WebUI marketplace code and Release URL have been updated
+   and publicly verified; users must still upgrade installed copies.
 3. Update external pinned versions or copied examples as needed; catalogs already
    linking to the monorepo need no repository-link PR.
 
@@ -71,9 +71,11 @@ Replace the listing's complete embedded filter with the published 0.1.2
 [release asset](https://github.com/Deepkeepai/deepkeep-integrations/releases/download/openwebui/v0.1.2/deepkeep_openwebui_filter.py).
 Verify the saved code matches tagged source. Keep its Repository link on the
 monorepo and set its Release URL to the new monorepo 0.1.2 release. Retain the
-standalone v0.1.1 release as history, not as containing these fixes. The attempted
-editor access required publisher sign-in; its handoff timed out. No live listing
-edit occurred. See [instructions](../integrations/openwebui/COMMUNITY_LISTING.md).
+standalone v0.1.1 release as history, not as containing these fixes. After the
+initial sign-in handoff timed out, the original publisher signed in and the
+listing was updated at `2026-12-28T08:45:46Z`. Public API verification confirmed
+the complete saved code and both URLs. See
+[details](../integrations/openwebui/COMMUNITY_LISTING.md).
 
 ## Local Validation
 

@@ -95,9 +95,12 @@ Versions and import locations were checked outside the source checkout;
   `deepkeep_openwebui_filter.py`, 9,802 bytes, asset ID `957069465`.
 - Downloaded asset exactly matched tagged source; SHA-256:
   `60b20358b7a4fb7dc5a9e444651b3a8f1a58b7e5d439ef6c43d03972372d67e0`.
-- The marketplace listing was **not changed**. Its editor redirected to home;
-  publisher authentication was unavailable and the private sign-in handoff timed
-  out. [Publisher update instructions](../integrations/openwebui/COMMUNITY_LISTING.md).
+- The original publisher subsequently signed in and the existing marketplace
+  listing was updated at `2026-12-28T08:45:46Z`. An unauthenticated official API
+  read verified the public saved code byte-for-byte against the tagged source
+  and hash above, the unchanged monorepo Repository URL, and the new 0.1.2 Release
+  URL. No duplicate listing was created.
+  [Listing details](../integrations/openwebui/COMMUNITY_LISTING.md).
 
 Existing installations require explicit upgrades; publication does not update
 installed packages, deployed images, or copied filters. The tests use mocked

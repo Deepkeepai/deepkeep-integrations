@@ -8,7 +8,7 @@ This summary supersedes the historical submission notes below.
 | --- | --- |
 | Agentgateway | Website PR #1475 merged; all four live guides verified. Legacy repository subsequently archived; authenticated post-archive image pull/health check passed. |
 | Strands | Catalog PR #5852 merged 2026-12-07; live monorepo repository/guide links verified 2026-12-11. Standalone repository archived with approval. |
-| Open WebUI | Listing's Repository link is on the monorepo. Filter 0.1.2 is published as a GitHub release asset; marketplace code remains historical 0.1.1. Publisher sign-in handoff timed out; no listing edit occurred. |
+| Open WebUI | Filter 0.1.2 is published as a GitHub release asset and in the existing marketplace listing. After publisher sign-in, saved code and Repository/Release URLs were publicly verified; updated 2026-12-28 08:45:46 UTC. |
 | n8n | Permanently standalone. User reported sending the standalone catalog correction; no duplicate was sent here. Live catalog verification remains pending. |
 | Agno overview | PR #760 remains open; [review follow-up](https://github.com/agno-agi/docs/pull/760#issuecomment-8141981423) posted. |
 | Portkey | PR #1701 remains open; [review follow-up](https://github.com/Portkey-AI/gateway/pull/1701#issuecomment-8141981954) posted. Historical local validation was not represented as a fresh run. |
@@ -21,8 +21,8 @@ merging and publishing the security fixes. The four Python releases, Agentgatewa
 0.1.1, and Open WebUI 0.1.2 release asset are published and verified; see
 [release evidence](RELEASES.md#security-releases--2026-12-28) and
 [behavior changes](GUARDRAIL_HARDENING.md). The gate is restored to `false`.
-Existing installations require upgrades. The Open WebUI marketplace edit remains
-pending [publisher access](../integrations/openwebui/COMMUNITY_LISTING.md).
+Existing installations require upgrades. The Open WebUI marketplace update is
+complete; see [verification details](../integrations/openwebui/COMMUNITY_LISTING.md).
 
 ## Historical Submission Notes
 
@@ -157,9 +157,9 @@ configure monorepo npm publishing or create a duplicate verified-node record.
 
 - Open WebUI: [the live listing](https://openwebui.com/posts/11544def-a732-4f5a-bb04-8df2e9fedd7e)
   now points to the monorepo directory. The saved edit was verified through its
-  official API. Embedded code remains historical 0.1.1; the published 0.1.2
-  security asset and new Release URL still need to be saved by the publisher.
-  [Instructions](../integrations/openwebui/COMMUNITY_LISTING.md) are recorded.
+  official API. The existing listing now contains the published 0.1.2 filter and
+  new Release URL; its complete code and links were publicly verified.
+  [Details](../integrations/openwebui/COMMUNITY_LISTING.md) are recorded.
 - Agno: retain the official cookbook source link. No stale vendor repository link
   was found in the live example, so there is no mandatory replacement PR.
 - CrewAI: maintain vendor-hosted instructions as requested by maintainers; no

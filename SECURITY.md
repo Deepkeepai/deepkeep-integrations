@@ -48,7 +48,7 @@ CrewAI 0.1.4, Pydantic AI 0.1.2, Agentgateway 0.1.1, and Open WebUI filter 0.1.2
 See [behavior changes](docs/GUARDRAIL_HARDENING.md) and
 [verified release evidence](docs/RELEASES.md#security-releases--2026-12-28).
 Existing installations require upgrades. Open WebUI's marketplace embedded code
-remains unchanged; use the published 0.1.2 GitHub release asset.
+and the published GitHub release asset both contain the verified 0.1.2 filter.
 
 The post-exclusion GitHub Dependabot audit found zero open alerts and 27 alerts
 marked `fixed`. All 27 reference the removed `integrations/n8n/package-lock.json`
@@ -72,7 +72,9 @@ The December 28 security releases used the existing protected publishing paths
 after explicit approval. Eight Python artifacts and publish attestations, 128
 installed-wheel tests, independent Agentgateway pull/startup/health checks, and
 the Open WebUI release asset were verified. `MONOREPO_PUBLISHING_ENABLED` was
-restored to `false`. No npm publication or marketplace edit occurred.
+restored to `false`. The original Open WebUI marketplace listing was subsequently
+updated after publisher sign-in, with its public code and links verified.
+No npm publication occurred.
 The following metadata-release cutover evidence is historical:
 
 All four Python metadata releases were published after explicit release and

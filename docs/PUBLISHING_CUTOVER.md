@@ -12,7 +12,7 @@ archived after its catalog update merged and deployed.
 Security patches for all four Python packages, Agentgateway 0.1.1, and the
 Open WebUI 0.1.2 GitHub release asset were published and verified on 2026-12-28.
 See [release evidence](RELEASES.md#security-releases--2026-12-28). The marketplace
-listing update remains pending publisher access. Existing installations require
+listing was subsequently updated and publicly verified. Existing installations require
 upgrades; the global publishing gate is restored to `false`.
 
 ## Verified State
