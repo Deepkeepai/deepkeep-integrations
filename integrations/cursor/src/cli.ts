@@ -10,7 +10,7 @@ import { log } from "./lib/logger.js"
 const program = new Command()
     .name("deepkeep-hook")
     .description("DeepKeep firewall guardrails for AI coding agents")
-    .version("0.1.0")
+    .version("0.1.1")
 
 program
     .command("doctor")

@@ -1,6 +1,6 @@
 {
     "name": "deepkeep",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Checks prompts, shell commands, file reads, and MCP tool calls against your organization's DeepKeep policies. Configurable failure behavior controls whether actions proceed when validation fails.",
     "author": { "name": "DeepKeep" },
     "homepage": "https://deepkeep.ai",
