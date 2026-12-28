@@ -1,10 +1,10 @@
-# Guardrail Safety Changes (Unreleased)
+# Guardrail Safety Changes — Released 2026-12-28
 
-These are source changes, not published fixes. Existing installed packages,
-container images, and Open WebUI filter copies are unchanged. New source versions
-are prepared below, but no release tags have been created or moved.
+These fixes were published after explicit approval. Existing installed packages,
+container images, and Open WebUI filter copies require upgrades; they are not
+updated automatically. See [release evidence](RELEASES.md#security-releases--2026-12-28).
 
-| Component | Prepared version (not published) |
+| Component | Published version |
 | --- | --- |
 | strands-deepkeep | 0.1.2 |
 | agno-deepkeep | 0.1.3 |
@@ -13,9 +13,9 @@ are prepared below, but no release tags have been created or moved.
 | Agentgateway image / app | 0.1.1 |
 | Open WebUI filter | 0.1.2 |
 
-On 2026-12-28, the four prepared Python versions were absent from their existing
-PyPI projects. Recheck availability immediately before any approved publication.
-Agentgateway still requires its unused-version registry preflight.
+The four Python releases are on their existing PyPI projects. Agentgateway 0.1.1
+and `latest` were published after unused-version preflight. Open WebUI 0.1.2 is
+available as a GitHub release asset; its marketplace listing remains unchanged.
 
 ## Decision Handling
 
@@ -55,30 +55,25 @@ They do not certify streaming enforcement or licensed Kong runtime behavior.
 
 ## Release Follow-Up
 
-After review and release approval:
+Publication and artifact verification are complete. All six new annotated tags
+point to approved commit `5d24cb848ae05cf1da59a276f7a797aec7b3c973`; historical
+tags were not moved. The publishing gate is restored to `false`.
 
-1. Recheck that the prepared versions remain unused.
-2. Review the Open WebUI listing update described below.
-3. Run tests/build checks, create new monorepo tags, and use the existing gated
-   independent release paths. Do not move historical tags or reuse published
-   versions.
-4. Update the Open WebUI marketplace's embedded filter, not just its repository
-   link. Users with installed copies must upgrade.
-5. Update any external pinned versions or copied examples that require changes;
-   catalogs already linking to the monorepo need no repository-link PR.
-
-Publishing remains disabled. The user explicitly selected PR preparation only
-on 2026-12-28. No registry writes or marketplace edits are part of these source
-changes.
+1. Upgrade installed packages, deployed images, and copied filter functions.
+2. Update the existing Open WebUI marketplace's embedded filter, not just its
+   repository link, after signing in privately as its original publisher.
+3. Update external pinned versions or copied examples as needed; catalogs already
+   linking to the monorepo need no repository-link PR.
 
 ### Open WebUI Listing Preparation
 
-After release approval, replace the listing's complete embedded filter with
-`integrations/openwebui/deepkeep_openwebui_filter.py`, whose header is prepared
-as 0.1.2. Verify the saved listing code exactly matches the approved source.
-Keep its Repository link on the monorepo. Do not relabel the historical
-standalone v0.1.1 release as containing these fixes; retain it as historical
-until an approved new release URL exists. This PR does not edit the live listing.
+Replace the listing's complete embedded filter with the published 0.1.2
+[release asset](https://github.com/Deepkeepai/deepkeep-integrations/releases/download/openwebui/v0.1.2/deepkeep_openwebui_filter.py).
+Verify the saved code matches tagged source. Keep its Repository link on the
+monorepo and set its Release URL to the new monorepo 0.1.2 release. Retain the
+standalone v0.1.1 release as history, not as containing these fixes. The attempted
+editor access required publisher sign-in; its handoff timed out. No live listing
+edit occurred. See [instructions](../integrations/openwebui/COMMUNITY_LISTING.md).
 
 ## Local Validation
 
@@ -99,8 +94,8 @@ Python 3.12 validation on 2026-12-16:
 All four Python packages built as wheels and source distributions; all eight
 artifacts passed `twine check`. Those December 16 artifacts retained
 the old version numbers, **not release candidates to upload**. Assign new unused
-versions and rebuild before any approved publication. Prepared versions were
-subsequently assigned as listed above; new validation is required on the PR.
+versions and rebuild before any approved publication. New versions were
+subsequently assigned as listed above and validated before publication.
 
 The tests use synthetic data and mocked moderation responses. They do not prove
 deployed framework/streaming behavior, live DeepKeep enforcement, or licensed
@@ -108,3 +103,9 @@ Kong gateway enforcement.
 
 Revalidated on 2026-12-28 with the prepared source versions: the same 616 tests
 passed, and all eight newly built wheel/source artifacts passed `twine check`.
+
+After publication, all eight downloaded Python artifacts matched their recorded
+hashes and approved own-module source; all eight publish attestations verified.
+Fresh installed-wheel tests passed 128 tests without skips. Agentgateway passed
+an independent immutable pull/startup/health check. The Open WebUI downloaded
+asset matched tagged source. These checks retain the live/runtime limits above.

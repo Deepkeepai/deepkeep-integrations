@@ -43,9 +43,12 @@ vulnerabilities were in that snapshot's development dependency graph. These are
 historical findings, not current-tree dependencies or a fresh standalone audit.
 Do not confuse a clean secret scan with a clean dependency audit.
 
-Unpublished guardrail safety changes and prepared patch versions are documented
-in [GUARDRAIL_HARDENING.md](docs/GUARDRAIL_HARDENING.md). Existing published
-packages, images, and installed filter copies do not automatically receive them.
+Guardrail safety fixes were published on 2026-12-28: Strands 0.1.2, Agno 0.1.3,
+CrewAI 0.1.4, Pydantic AI 0.1.2, Agentgateway 0.1.1, and Open WebUI filter 0.1.2.
+See [behavior changes](docs/GUARDRAIL_HARDENING.md) and
+[verified release evidence](docs/RELEASES.md#security-releases--2026-12-28).
+Existing installations require upgrades. Open WebUI's marketplace embedded code
+remains unchanged; use the published 0.1.2 GitHub release asset.
 
 The post-exclusion GitHub Dependabot audit found zero open alerts and 27 alerts
 marked `fixed`. All 27 reference the removed `integrations/n8n/package-lock.json`
@@ -64,6 +67,13 @@ template handling, and licensed gateway enforcement are not yet validated.
 These configurations do not provide content replacement. See the Kong README.
 
 ## Publishing Boundary
+
+The December 28 security releases used the existing protected publishing paths
+after explicit approval. Eight Python artifacts and publish attestations, 128
+installed-wheel tests, independent Agentgateway pull/startup/health checks, and
+the Open WebUI release asset were verified. `MONOREPO_PUBLISHING_ENABLED` was
+restored to `false`. No npm publication or marketplace edit occurred.
+The following metadata-release cutover evidence is historical:
 
 All four Python metadata releases were published after explicit release and
 environment approval; their artifacts, PyPI attestations, and isolated wheel

@@ -6,10 +6,12 @@ Edit page: https://openwebui.com/posts/11544def-a732-4f5a-bb04-8df2e9fedd7e/edit
 
 The listing is published under `@gilharel11159626bf`. The publisher updated its
 Repository URL to the monorepo directory; the official public API confirms the
-saved update at 2026-11-09 08:43:47 UTC. The embedded code is still version 0.1.1
-and matches this repository. The original v0.1.1 GitHub release remains valid and
-should remain the Release URL; no replacement Open WebUI release was created here.
-The assistant verified public data only and did not use an authenticated editor.
+saved update at 2026-11-09 08:43:47 UTC. The embedded code remains the historical
+0.1.1, not the hardened 0.1.2 source. Version 0.1.2 was published on 2026-12-28 as
+a [GitHub release](https://github.com/Deepkeepai/deepkeep-integrations/releases/tag/openwebui/v0.1.2).
+The original v0.1.1 release remains valid as history, but does not contain these
+fixes. The attempted listing edit redirected home, and the private publisher
+sign-in handoff timed out. No authenticated editor or live listing change is claimed.
 
 ## If The Edit Link Returns Home
 
@@ -30,15 +32,26 @@ If the correct publisher account still redirects home, ask through the
 website-bug reporting route. A dedicated website issue tracker/channel was not
 verified. Include the public post ID and redirect behavior, but no credentials.
 
-## Minimal Migration Edit
+## Pending 0.1.2 Security Update
 
-The Repository link below is now updated. The Raw Function URL is optional.
-Preserve the embedded function and version:
-the published 0.1.1 code matches the migrated source. Keep the existing
-`https://github.com/Deepkeepai/openwebui-deepkeep/releases/tag/v0.1.1` link as a
-historical release reference; the monorepo has not published a replacement release.
-Do not create a duplicate listing. The fuller text below is available if the
-publisher wants to refresh the description separately.
+The Repository link below is already updated. After private sign-in as the
+original publisher:
+
+1. Edit this existing listing; do not create a duplicate.
+2. Replace its complete embedded code with the
+   [published filter asset](https://github.com/Deepkeepai/deepkeep-integrations/releases/download/openwebui/v0.1.2/deepkeep_openwebui_filter.py).
+   Its header is 0.1.2; SHA-256 is
+   `60b20358b7a4fb7dc5a9e444651b3a8f1a58b7e5d439ef6c43d03972372d67e0`.
+3. Keep the Repository URL below. Set the Release URL to
+   `https://github.com/Deepkeepai/deepkeep-integrations/releases/tag/openwebui/v0.1.2`.
+   Do not relabel or remove the historical standalone v0.1.1 release.
+4. Save and reload the public listing. Verify the saved code exactly matches the
+   tagged source/release asset and check both saved URLs.
+5. Tell users to update their installed function copies; listing publication
+   alone does not update them. Keep valve values and API keys private.
+
+The Raw Function URL is optional. The text below is available for description
+updates; local mocked tests do not establish live deployment or streaming enforcement.
 
 ## Title
 

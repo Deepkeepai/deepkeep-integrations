@@ -7,7 +7,9 @@ For current acceptance, archival, and follow-up states, use
 [UPSTREAM_UPDATES.md](UPSTREAM_UPDATES.md#current-status-2026-12-28).
 Strands PR #5852 is now merged, its monorepo links are live, and its standalone
 repository is archived. The n8n correction was reported sent by the user. Dify
-remains separate, and the Open WebUI safety update is not published.
+remains separate. The Open WebUI 0.1.2 safety update is published as a GitHub
+release asset, but its marketplace listing update still requires publisher access.
+See [release evidence](RELEASES.md#security-releases--2026-12-28).
 
 Original research audit: **2026-11-05**, from
 `INTEGRATIONS_MIGRATION_REFERENCES.md` in the parent workspace. This tracker

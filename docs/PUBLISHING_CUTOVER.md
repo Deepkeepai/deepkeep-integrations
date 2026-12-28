@@ -9,6 +9,12 @@ original approved batch, and Agentgateway was subsequently archived separately;
 see [LEGACY_RETIREMENT.md](LEGACY_RETIREMENT.md). Strands was also subsequently
 archived after its catalog update merged and deployed.
 
+Security patches for all four Python packages, Agentgateway 0.1.1, and the
+Open WebUI 0.1.2 GitHub release asset were published and verified on 2026-12-28.
+See [release evidence](RELEASES.md#security-releases--2026-12-28). The marketplace
+listing update remains pending publisher access. Existing installations require
+upgrades; the global publishing gate is restored to `false`.
+
 ## Verified State
 
 - `MONOREPO_PUBLISHING_ENABLED` is explicitly `false`.
@@ -31,6 +37,10 @@ archived after its catalog update merged and deployed.
   were submitted through the CLI at the owner's explicit request, not browser
   clicks. Their artifacts and installed-wheel tests verified. Successful CI by
   itself is not proof of registry publishing authorization.
+- The December 28 security releases also passed all five publishing workflows.
+  Owner-authorized CLI approvals, eight verified Python artifacts/attestations,
+  128 installed-wheel tests, independent image verification, and the matching
+  Open WebUI release asset are recorded in the release ledger.
 
 ## Registry Bindings To Configure
 
@@ -59,10 +69,10 @@ Select the exact package-specific environment:
 
 | Registry | Existing package | Environment | Recorded published version |
 | --- | --- | --- | --- |
-| PyPI | `strands-deepkeep` | `release-strands` | `0.1.1`, verified publication |
-| PyPI | `agno-deepkeep` | `release-agno` | `0.1.2`, verified publication |
-| PyPI | `crewai-tools-deepkeep` | `release-crewai` | `0.1.3`, verified publication |
-| PyPI | `pydantic-ai-deepkeep` | `release-pydantic-ai` | `0.1.1`, verified publication |
+| PyPI | `strands-deepkeep` | `release-strands` | `0.1.2`, verified publication |
+| PyPI | `agno-deepkeep` | `release-agno` | `0.1.3`, verified publication |
+| PyPI | `crewai-tools-deepkeep` | `release-crewai` | `0.1.4`, verified publication |
+| PyPI | `pydantic-ai-deepkeep` | `release-pydantic-ai` | `0.1.2`, verified publication |
 
 For PyPI, use each existing project's **Publishing** settings and add a GitHub
 trusted publisher with the fields above. Keep the environment restriction rather
@@ -104,7 +114,7 @@ The current CLI token lacks `read:packages`; the package API returned HTTP 403.
 Package association, inherited permissions, and visibility were not inspected
 or explicitly changed. No personal token scopes were expanded. The package owner
 granted the monorepo Actions access; job-scoped tokens successfully published,
-read back, and pulled image 0.1.0. Its current/previous digests and isolated
+read back, and pulled images 0.1.0 and 0.1.1. Their release/previous digests and isolated
 runtime-health check are recorded in [RELEASES.md](RELEASES.md). This verifies the
 workflow access path without requiring package-admin rights for the CLI account.
 
@@ -115,9 +125,9 @@ workflow access path without requiring package-admin rights for the CLI account.
 | n8n (excluded) | Standalone CI and Release remain active; `release.yml` uses `v*.*.*` tag pushes and npm OIDC/provenance | No cutover: retain standalone publishing and repository settings |
 | Agentgateway | Legacy publisher was disabled before cutover; legacy repository is now archived | Monorepo image 0.1.0 verified before archival; authenticated post-archive digest, pull, and health checks passed as recorded in the retirement record |
 | Agno | Old publisher was disabled before cutover; legacy repo is now archived | Historical test results are retained; active validation belongs in the monorepo. Token revocation is separate owner cleanup |
-| Strands | No repository-defined old publisher found | Monorepo 0.1.1 verified; keep old manual upload paths idle |
-| CrewAI | No repository-defined old publisher found | Monorepo 0.1.3 verified; keep old manual upload paths idle |
-| Pydantic AI | No repository-defined old publisher found | Monorepo 0.1.1 verified; keep old manual upload paths idle |
+| Strands | No repository-defined old publisher found | Monorepo 0.1.2 verified; keep old manual upload paths idle |
+| CrewAI | No repository-defined old publisher found | Monorepo 0.1.4 verified; keep old manual upload paths idle |
+| Pydantic AI | No repository-defined old publisher found | Monorepo 0.1.2 verified; keep old manual upload paths idle |
 
 Absence of a checked-in workflow does not prove there is no publisher. Original
 repositories were authoritative before the approved cutovers. The four Python
@@ -152,8 +162,8 @@ The release also moves `latest`, so obtain explicit rollout approval first.
    dispatch `Release Integration` on branch `main` with the selected integration
    and exact tag, then review the waiting environment deployment.
 6. Verify package contents, registry metadata, installation, provenance where
-   available, and container digest. Disable publishing again if the cutover is
-   being staged rather than permanently completed.
+   available, and container digest. Restore `MONOREPO_PUBLISHING_ENABLED=false`
+   outside the explicitly approved release window, including on failure.
 7. Recheck upstream documentation and catalog destinations after acceptance.
    Keep old repositories/raw files accessible during compatibility validation.
 
@@ -167,9 +177,9 @@ Agno tags contain original publishers outside the new workflow's gate. See
 originally reported a mismatch between PyPI's old repository metadata and the
 proposed catalog link. The verified 0.1.1 release now advertises the monorepo and
 has cryptographically verified publish attestations. The PR description links
-to that evidence. The old advisory comment may remain until upstream rechecks it;
-the human author has now supplied the overview and confirmed review. The PR is
-ready for maintainer review; acceptance remains pending.
+to that evidence; the human author supplied the overview and confirmed review.
+The provenance warning is historical: the PR merged 2026-12-07, its live links were verified 2026-12-11,
+and the standalone source repository was subsequently archived.
 
 Published metadata cannot be changed by editing a repository README or PR body.
 It must be corrected through a new package release after the publisher cutover.

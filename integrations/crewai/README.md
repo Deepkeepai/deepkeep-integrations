@@ -2,7 +2,7 @@
 
 DeepKeep AI Firewall integration for CrewAI native guardrails and execution hooks.
 
-**Unreleased safety behavior:** incomplete redact/modify decisions block, even
+**Safety behavior in 0.1.4:** incomplete redact/modify decisions block, even
 when transport errors are configured fail-open. Empty replacements are valid.
 Hooks block input replacement across multiple messages rather than applying an
 aggregate replacement only to the last message.
