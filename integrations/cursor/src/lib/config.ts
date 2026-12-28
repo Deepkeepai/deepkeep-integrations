@@ -16,7 +16,7 @@ export interface RuntimeConfig {
     cliVersion: string
 }
 
-const PKG_VERSION = "0.1.0"
+const PKG_VERSION = "0.1.1"
 const FAIL_MODE_ALLOW = "allow"
 const FAIL_MODE_BLOCK = "block"
 const DEFAULT_REQUEST_TIMEOUT_MS = 2500

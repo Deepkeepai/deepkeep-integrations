@@ -1,6 +1,6 @@
 {
     "name": "@deepkeep/agent-guardrails",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "private": true,
     "description": "DeepKeep firewall guardrails for Cursor.",
     "license": "Apache-2.0",
@@ -29,7 +29,7 @@
         "smoke:prompt": "echo '{\"prompt\":\"hi\",\"attachments\":[]}' | node dist/cli.js hook prompt"
     },
     "dependencies": {
-        "axios": "^1.7.7",
+        "axios": "^1.22.0",
         "commander": "^12.1.0",
         "zod": "^4.6.7"
     },
