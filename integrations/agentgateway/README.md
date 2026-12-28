@@ -2,6 +2,11 @@
 
 This service adapts agentgateway guardrail webhook calls to DeepKeep's OpenAI-compatible moderation endpoints.
 
+**Unreleased safety behavior:** incomplete redact/modify decisions block. A
+replacement can mask only a single message or choice; ambiguous aggregate
+replacements block input or clear all output choices rather than retaining
+original content. Empty-string replacements remain valid.
+
 It exposes the webhook paths expected by agentgateway:
 
 - `POST /request` calls DeepKeep `/api/v3/openai/moderations/pre`

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+from copy import deepcopy
 from typing import Any
 
 import httpx
@@ -147,8 +148,11 @@ class DeepKeepGuardrail(Plugin):
         action = _highest_priority_action(result)
         if action == "block":
             event.cancel = self.block_message
-        elif action in {"redact", "modify"} and messages is not None:
-            event.messages = _replace_last_user_text(messages, _modified_content(result))
+        elif action in {"redact", "modify"}:
+            if messages is None:
+                event.cancel = self.block_message
+            else:
+                event.messages = _replace_last_user_text(messages, _modified_content(result))
 
     def after_model_call(self, event: Any) -> None:
         stop_response = getattr(event, "stop_response", None)
@@ -197,7 +201,7 @@ def _message_text(message: Any) -> str:
 
 
 def _replace_last_user_text(messages: list[dict[str, Any]], text: str) -> list[dict[str, Any]]:
-    updated = [dict(message) for message in messages]
+    updated = deepcopy(messages)
     for index in range(len(updated) - 1, -1, -1):
         if updated[index].get("role") == "user":
             _replace_message_text(updated[index], text)
@@ -208,16 +212,9 @@ def _replace_last_user_text(messages: list[dict[str, Any]], text: str) -> list[d
 
 
 def _replace_message_text(message: dict[str, Any], text: str) -> None:
-    content = message.get("content")
-    if not isinstance(content, list):
-        message["content"] = [{"text": text}]
-        return
-
-    for block in content:
-        if isinstance(block, dict) and "text" in block:
-            block["text"] = text
-            return
-    content.insert(0, {"text": text})
+    # The decision covers the complete message text, not just its first block.
+    # Never retain original text or executable tool-use blocks after replacement.
+    message["content"] = [{"text": text}]
 
 
 def _add_message_metadata(message: dict[str, Any], result: dict[str, Any]) -> None:
@@ -227,10 +224,25 @@ def _add_message_metadata(message: dict[str, Any], result: dict[str, Any]) -> No
 
 
 def _highest_priority_action(result: dict[str, Any]) -> str | None:
+    if not isinstance(result, dict) or not isinstance(result.get("verbosity"), list):
+        return "block"
     priority = {"block": 3, "redact": 2, "modify": 2, "alert": 1}
     selected: str | None = None
-    for item in result.get("verbosity", []):
-        action = item.get("details", {}).get("guardrail_action")
+    for item in result["verbosity"]:
+        if not isinstance(item, dict) or not isinstance(item.get("details"), dict):
+            return "block"
+        details = item["details"]
+        action = details.get("guardrail_action")
+        if action is None:
+            continue
+        if not isinstance(action, str) or action not in priority:
+            return "block"
+        if action in {"redact", "modify"}:
+            modified = details.get("modified")
+            if not isinstance(modified, list) or not modified or any(
+                not isinstance(value, dict) or not isinstance(value.get("content"), str) for value in modified
+            ):
+                return "block"
         if action in priority and (selected is None or priority[action] > priority[selected]):
             selected = action
     return selected
@@ -239,13 +251,12 @@ def _highest_priority_action(result: dict[str, Any]) -> str | None:
 def _modified_content(result: dict[str, Any]) -> str:
     modified_content: str | None = None
     for item in result.get("verbosity", []):
-        for modified in item.get("details", {}).get("modified", []):
-            content = modified.get("content")
-            if isinstance(content, str):
-                modified_content = content
+        details = item.get("details", {})
+        if details.get("guardrail_action") in {"redact", "modify"}:
+            for modified in details.get("modified", []):
+                content = modified.get("content")
+                if isinstance(content, str):
+                    modified_content = content
     if modified_content is not None:
         return modified_content
-    inputs = result.get("inputs", [])
-    if inputs and isinstance(inputs[0], dict) and isinstance(inputs[0].get("content"), str):
-        return inputs[0]["content"]
-    return ""
+    raise DeepKeepAPIError("DeepKeep requested replacement without valid modified content.")

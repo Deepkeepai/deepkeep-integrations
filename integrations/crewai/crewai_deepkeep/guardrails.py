@@ -76,8 +76,8 @@ class DeepKeepGuardrail:
 def _guardrail_tuple(original: Any, decision: DeepKeepDecision) -> tuple[bool, Any]:
     if decision.unsupported_action:
         return False, f"DeepKeep returned unsupported guardrail action: {decision.unsupported_action}"
-    if decision.action == "block":
-        return False, decision.reason
+    if not decision.allowed:
+        return False, decision.block_reason
     if decision.should_replace:
         return True, decision.modified_content
     return True, original

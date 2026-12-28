@@ -3,9 +3,11 @@
 Initial audit: 2026-11-05. All four Python metadata releases were published and
 verified on 2026-11-08; Agentgateway image 0.1.0 followed on 2026-11-09. See
 [RELEASES.md](RELEASES.md). No npm package has been published here. Agno's old
-publisher is disabled; Agentgateway's old CI now builds/tests without image pushes.
-Five legacy repositories have since been archived with explicit approval; see
-[LEGACY_RETIREMENT.md](LEGACY_RETIREMENT.md). Agentgateway and Strands remain active.
+publisher is disabled; Agentgateway's old CI was changed to build/test without
+image pushes before archival. Five legacy repositories were archived in the
+original approved batch, and Agentgateway was subsequently archived separately;
+see [LEGACY_RETIREMENT.md](LEGACY_RETIREMENT.md). Strands was also subsequently
+archived after its catalog update merged and deployed.
 
 ## Verified State
 
@@ -111,7 +113,7 @@ workflow access path without requiring package-admin rights for the CLI account.
 | Integration | Existing publication path | Cutover requirement |
 | --- | --- | --- |
 | n8n (excluded) | Standalone CI and Release remain active; `release.yml` uses `v*.*.*` tag pushes and npm OIDC/provenance | No cutover: retain standalone publishing and repository settings |
-| Agentgateway | Legacy CI remains active with `contents: read`, no registry login, and `push: false` | Cut over before verified monorepo image 0.1.0; legacy tests and Docker builds passed |
+| Agentgateway | Legacy publisher was disabled before cutover; legacy repository is now archived | Monorepo image 0.1.0 verified before archival; authenticated post-archive digest, pull, and health checks passed as recorded in the retirement record |
 | Agno | Old publisher was disabled before cutover; legacy repo is now archived | Historical test results are retained; active validation belongs in the monorepo. Token revocation is separate owner cleanup |
 | Strands | No repository-defined old publisher found | Monorepo 0.1.1 verified; keep old manual upload paths idle |
 | CrewAI | No repository-defined old publisher found | Monorepo 0.1.3 verified; keep old manual upload paths idle |

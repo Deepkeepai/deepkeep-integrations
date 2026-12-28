@@ -28,7 +28,17 @@ class DeepKeepDecision:
 
     @property
     def allowed(self) -> bool:
-        return self.action != "block" and self.unsupported_action is None
+        return self.action != "block" and self.unsupported_action is None and not self.missing_replacement
+
+    @property
+    def missing_replacement(self) -> bool:
+        return self.action in {"redact", "modify"} and not isinstance(self.modified_content, str)
+
+    @property
+    def block_reason(self) -> str:
+        if self.missing_replacement:
+            return "DeepKeep requested replacement without valid modified content."
+        return self.reason
 
     @property
     def should_replace(self) -> bool:
@@ -162,33 +172,40 @@ class DeepKeepClient:
 
 
 def decision_from_response(result: dict[str, Any]) -> DeepKeepDecision:
+    invalid = DeepKeepDecision(action="block", reason="Invalid DeepKeep moderation response.", raw=result)
+    if not isinstance(result, dict) or not isinstance(result.get("verbosity"), list):
+        return invalid
     selected: str | None = None
     unsupported: str | None = None
     reason = "DeepKeep allowed this content."
     modified_content: str | None = None
 
-    for item in result.get("verbosity", []):
-        if not isinstance(item, dict):
-            continue
-        details = item.get("details", {}) if isinstance(item.get("details"), dict) else {}
+    unsafe_replacement = False
+    for item in result["verbosity"]:
+        if not isinstance(item, dict) or not isinstance(item.get("details"), dict):
+            return invalid
+        details = item["details"]
         action = details.get("guardrail_action")
         if action is None:
             continue
-        if action not in ACTION_PRIORITY:
+        if not isinstance(action, str) or action not in ACTION_PRIORITY:
             unsupported = str(action)
             continue
         if selected is None or ACTION_PRIORITY[action] > ACTION_PRIORITY[selected]:
             selected = action
             reason = details.get("message") or details.get("reason") or item.get("message") or item.get("name") or reason
 
-        for modified in details.get("modified", []) or []:
-            if isinstance(modified, dict) and isinstance(modified.get("content"), str):
-                modified_content = modified["content"]
+        if action in {"redact", "modify"}:
+            modified = details.get("modified")
+            if not isinstance(modified, list) or not modified or any(
+                not isinstance(value, dict) or not isinstance(value.get("content"), str) for value in modified
+            ):
+                unsafe_replacement = True
+            else:
+                modified_content = modified[-1]["content"]
 
-    if modified_content is None:
-        inputs = result.get("inputs", [])
-        if inputs and isinstance(inputs[0], dict) and isinstance(inputs[0].get("content"), str):
-            modified_content = inputs[0]["content"]
+    if unsafe_replacement and selected != "block":
+        return DeepKeepDecision(action="block", reason="DeepKeep requested replacement without valid modified content.", raw=result)
 
     return DeepKeepDecision(
         action=selected,

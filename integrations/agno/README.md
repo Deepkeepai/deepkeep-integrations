@@ -2,6 +2,10 @@
 
 DeepKeep AI Firewall custom guardrails for Agno.
 
+**Unreleased safety behavior:** incomplete redact/modify decisions block, even
+when transport errors are configured fail-open. Empty replacements are valid.
+Replacement text must be explicit modified content, not echoed input.
+
 This package follows Agno's native guardrail extension point. Add `DeepKeepGuardrail` to an Agent or Team with `pre_hooks` to check input before it reaches the model, or with `post_hooks` to check output before it is returned.
 
 ## Installation

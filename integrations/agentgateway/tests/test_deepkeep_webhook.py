@@ -183,3 +183,102 @@ def test_deepkeep_error_returns_bad_gateway():
 
     assert response.status_code == 502
     assert "DeepKeep API error 500" in response.json()["detail"]
+
+
+@respx.mock
+@pytest.mark.parametrize("phase", ["request", "response"])
+@pytest.mark.parametrize("action", ["redact", "modify"])
+@pytest.mark.parametrize("modified", [None, [], {}, [{"content": None}], [{"content": 123}]])
+def test_missing_replacement_blocks_even_with_echoed_inputs(phase, action, modified):
+    result = moderation_result(action)
+    result["verbosity"][0]["details"]["modified"] = modified
+    result["inputs"] = [{"content": "echoed secret"}]
+    endpoint = "pre" if phase == "request" else "post"
+    respx.post(f"https://deepkeep.example/api/v3/openai/moderations/{endpoint}").mock(
+        return_value=Response(200, json=result),
+    )
+    body = prompt_body("secret") if phase == "request" else response_body("secret")
+    response = make_client().post(f"/{phase}", json=body)
+    assert response.status_code == 200
+    action_body = response.json()["action"]
+    if phase == "request":
+        assert action_body["status_code"] == 403
+    else:
+        assert action_body["body"]["choices"][0]["message"]["content"] == ""
+
+
+@respx.mock
+@pytest.mark.parametrize("phase", ["request", "response"])
+def test_ambiguous_aggregate_replacement_blocks_all_originals(phase):
+    endpoint = "pre" if phase == "request" else "post"
+    respx.post(f"https://deepkeep.example/api/v3/openai/moderations/{endpoint}").mock(
+        return_value=Response(200, json=moderation_result("redact", modified="safe")),
+    )
+    if phase == "request":
+        body = {"body": {"messages": [
+            {"role": "user", "content": "first secret"}, {"role": "user", "content": "second secret"},
+        ]}}
+    else:
+        body = {"body": {"choices": [
+            {"message": {"role": "assistant", "content": "first secret"}},
+            {"message": {"role": "assistant", "content": "second secret"}},
+        ]}}
+    response = make_client().post(f"/{phase}", json=body).json()["action"]
+    if phase == "request":
+        assert response["status_code"] == 403
+    else:
+        assert all(choice["message"]["content"] == "" for choice in response["body"]["choices"])
+
+
+@respx.mock
+@pytest.mark.parametrize("phase", ["request", "response"])
+def test_empty_replacement_remains_empty(phase):
+    endpoint = "pre" if phase == "request" else "post"
+    respx.post(f"https://deepkeep.example/api/v3/openai/moderations/{endpoint}").mock(
+        return_value=Response(200, json=moderation_result("redact", modified="")),
+    )
+    body = prompt_body("secret") if phase == "request" else response_body("secret")
+    result = make_client().post(f"/{phase}", json=body).json()["action"]["body"]
+    if phase == "request":
+        assert result["messages"][0]["content"] == ""
+    else:
+        assert result["choices"][0]["message"]["content"] == ""
+
+
+@respx.mock
+@pytest.mark.parametrize("result", [{}, [], {"verbosity": None}, {"verbosity": [None]}])
+def test_malformed_response_blocks(result):
+    respx.post("https://deepkeep.example/api/v3/openai/moderations/pre").mock(
+        return_value=Response(200, json=result),
+    )
+    assert make_client().post("/request", json=prompt_body()).json()["action"]["status_code"] == 403
+
+
+@respx.mock
+@pytest.mark.parametrize("phase", ["request", "response"])
+def test_valid_replacement_cannot_hide_unknown_action(phase):
+    result = moderation_result("redact", modified="safe")
+    result["verbosity"].append({"details": {"guardrail_action": ["unknown"]}})
+    endpoint = "pre" if phase == "request" else "post"
+    respx.post(f"https://deepkeep.example/api/v3/openai/moderations/{endpoint}").mock(
+        return_value=Response(200, json=result),
+    )
+    body = prompt_body("secret") if phase == "request" else response_body("secret")
+    action = make_client().post(f"/{phase}", json=body).json()["action"]
+    if phase == "request":
+        assert action["status_code"] == 403
+    else:
+        assert action["body"]["choices"][0]["message"]["content"] == ""
+
+
+@respx.mock
+def test_no_action_still_allows_multiple_messages():
+    respx.post("https://deepkeep.example/api/v3/openai/moderations/pre").mock(
+        return_value=Response(200, json=moderation_result()),
+    )
+    body = {"body": {"messages": [
+        {"role": "system", "content": "system"}, {"role": "user", "content": "hello"},
+    ]}}
+    assert make_client().post("/request", json=body).json() == {
+        "action": {"reason": "DeepKeep allowed this content."},
+    }

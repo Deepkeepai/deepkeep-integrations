@@ -91,8 +91,8 @@ class DeepKeepHooks:
     def _abort_if_blocked(self, decision: DeepKeepDecision) -> None:
         if decision.unsupported_action:
             _raise_hook_aborted(f"DeepKeep returned unsupported guardrail action: {decision.unsupported_action}")
-        if decision.action == "block":
-            _raise_hook_aborted(decision.reason)
+        if not decision.allowed:
+            _raise_hook_aborted(decision.block_reason)
 
 
 def install_deepkeep_hooks(hooks: DeepKeepHooks) -> DeepKeepHooks:
@@ -137,7 +137,9 @@ def _message_content(message: Any) -> str:
 
 def _replace_last_user_message(messages: Any, content: str) -> Any:
     if not isinstance(messages, list):
-        return messages
+        _raise_hook_aborted("Cannot safely map DeepKeep replacement to non-list messages.")
+    if len(messages) != 1:
+        _raise_hook_aborted("Cannot safely map DeepKeep replacement across multiple messages.")
     updated = list(messages)
     for index in range(len(updated) - 1, -1, -1):
         message = updated[index]

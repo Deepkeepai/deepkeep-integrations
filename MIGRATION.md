@@ -98,13 +98,16 @@ references, raw installation URLs, visibility, or archival settings.
 | `agno-deepkeep` | [PR #1](https://github.com/Deepkeepai/agno-deepkeep/pull/1) | Merged 2026-11-10; main README verified with banner and separate cookbook/overview status; publisher still disabled |
 | `openwebui-deepkeep` | [PR #1](https://github.com/Deepkeepai/openwebui-deepkeep/pull/1) | Merged 2026-11-11; public main notice verified; raw filter unchanged and v0.1.1 release link retained |
 | `deepkeep-kong-guardrail` | [PR #1](https://github.com/Deepkeepai/deepkeep-kong-guardrail/pull/1) | Merged 2026-11-11; private main notice verified with historical-example and public-issue privacy warnings |
-| `agentgateway-deepkeep-webhook` | [Cutover commit](https://github.com/Deepkeepai/agentgateway-deepkeep-webhook/commit/c3bbe8d88fbd944f1498592c7725ed224c1dc16b) | Notice already live; legacy tests/builds active, image pushes off |
+| `agentgateway-deepkeep-webhook` | [Cutover commit](https://github.com/Deepkeepai/agentgateway-deepkeep-webhook/commit/c3bbe8d88fbd944f1498592c7725ed224c1dc16b) | Notice live; image pushes disabled before cutover; repository subsequently archived |
 
 All non-n8n legacy notices in this scope are complete. Pydantic AI, CrewAI, Agno,
 Open WebUI, and Kong are now archived read-only with preserved source heads and
 visibility; Kong remains private. Historical Open WebUI release/raw URLs were
-rechecked after archival and still work. Strands is held for catalog acceptance,
-and Agentgateway archival needs a repository admin. No repositories were deleted;
+rechecked after archival and still work. Strands catalog PR #5852 merged on
+2026-12-07, its live monorepo links were verified on 2026-12-11, and its standalone
+repository was then archived with explicit approval.
+Agentgateway was subsequently verified archived and public with its source head
+unchanged; see [the retirement record](docs/LEGACY_RETIREMENT.md). No repositories were deleted;
 n8n remains active standalone and LangChain stays separate. The company Cursor
 integration is a separate new feature with a different license, not a retired import.
 
@@ -223,7 +226,7 @@ the completed Python releases and remaining access requirements.
 - [x] Verify all initial GitHub CI jobs, including the container build, pass.
 - [x] Coordinate the four Python releases and disable Agno's old publisher before
   cutover; tests were initially retained before approved archival. Agentgateway's
-  image path was cut over separately and its old validation CI remains active.
+  image path was cut over separately; its legacy repository was later archived.
 - [x] Verify all four PyPI OIDC publishing paths through successful releases.
 - [x] Set the permanent standalone n8n boundary; no monorepo npm publishing or trust setup.
 - [x] Historically configure and verify six release environments with required reviewer
@@ -235,8 +238,8 @@ the completed Python releases and remaining access requirements.
 - [x] Submit authorized Agentgateway and Strands link-update PRs; after the user
   provided their own overview and confirmed review, mark Strands ready.
 - [x] Record the user's report that the n8n repository-URL email was sent.
-- [ ] Follow up on the superseded n8n catalog request using the standalone URL;
-  no counterrequest has been sent, and live verification remains pending.
+- [x] Record the user's completion report for the n8n standalone catalog correction.
+- [ ] Verify the n8n standalone destination on the live catalog.
 - [ ] Obtain upstream acceptance and verify deployed pages as tracked in
   [docs/REFERENCE_AUDIT.md](docs/REFERENCE_AUDIT.md).
 - [x] Publish the four Python packages after explicit approval and verify all
@@ -251,8 +254,9 @@ the completed Python releases and remaining access requirements.
   archived flags, unchanged source/visibility, and historical Open WebUI downloads.
 - [x] Open the [Agentgateway admin handoff](https://github.com/Deepkeepai/agentgateway-deepkeep-webhook/issues/1)
   with verified cutover evidence and instructions to preserve the GHCR package.
-- [ ] Obtain separate retirement approval for Strands after catalog acceptance
-  and verify Agentgateway archival after its repository admin acts on the handoff.
+- [x] Verify Agentgateway archival after the user's completion report.
+- [x] Obtain separate Strands retirement approval after catalog acceptance and
+  verify archived/public state with the source head unchanged.
 
 ## External Documentation
 

@@ -29,11 +29,11 @@ def test_decision_from_response_prefers_block_over_redact() -> None:
     assert decision.modified_content == "safe"
 
 
-def test_decision_from_response_uses_inputs_fallback() -> None:
+def test_decision_from_response_does_not_trust_inputs_fallback() -> None:
     decision = _decision_from_response({"inputs": [{"content": "fallback content"}]})
 
-    assert decision.action is None
-    assert decision.modified_content == "fallback content"
+    assert decision.action == "block"
+    assert decision.modified_content is None
 
 
 @pytest.mark.asyncio

@@ -1,5 +1,14 @@
 # Integration Reference Audit
 
+## Current Status Notice
+
+The dated audit and original submission evidence below are retained as history.
+For current acceptance, archival, and follow-up states, use
+[UPSTREAM_UPDATES.md](UPSTREAM_UPDATES.md#current-status-2026-12-28).
+Strands PR #5852 is now merged, its monorepo links are live, and its standalone
+repository is archived. The n8n correction was reported sent by the user. Dify
+remains separate, and the Open WebUI safety update is not published.
+
 Original research audit: **2026-11-05**, from
 `INTEGRATIONS_MIGRATION_REFERENCES.md` in the parent workspace. This tracker
 preserves its verified findings and exact source/replacement links. External

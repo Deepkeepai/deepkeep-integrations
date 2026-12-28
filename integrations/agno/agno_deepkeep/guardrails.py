@@ -122,9 +122,9 @@ def _apply_input_decision(run_input: Any, decision: DeepKeepDecision) -> None:
             check_trigger=CheckTrigger.INPUT_NOT_ALLOWED,
             additional_data=decision.raw,
         )
-    if decision.action == "block":
+    if not decision.allowed:
         raise InputCheckError(
-            decision.reason,
+            decision.block_reason,
             check_trigger=CheckTrigger.INPUT_NOT_ALLOWED,
             additional_data=decision.raw,
         )
@@ -139,9 +139,9 @@ def _apply_output_decision(run_output: Any, decision: DeepKeepDecision) -> None:
             check_trigger=CheckTrigger.OUTPUT_NOT_ALLOWED,
             additional_data=decision.raw,
         )
-    if decision.action == "block":
+    if not decision.allowed:
         raise OutputCheckError(
-            decision.reason,
+            decision.block_reason,
             check_trigger=CheckTrigger.OUTPUT_NOT_ALLOWED,
             additional_data=decision.raw,
         )

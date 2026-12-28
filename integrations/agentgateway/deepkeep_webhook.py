@@ -109,7 +109,7 @@ class DeepKeepClient:
 def create_app(client: DeepKeepClient | None = None) -> FastAPI:
     app = FastAPI(
         title="DeepKeep agentgateway Guardrail Webhook",
-        version="0.1.0",
+        version="0.1.1",
         description="Adapts agentgateway guardrail webhooks to DeepKeep moderation endpoints.",
     )
 
@@ -127,7 +127,10 @@ def create_app(client: DeepKeepClient | None = None) -> FastAPI:
 
         if decision.action == "block":
             return {"action": {"body": decision.reason, "status_code": 403, "reason": decision.reason}}
-        if decision.action in {"redact", "modify"} and decision.modified_content is not None:
+        if decision.action in {"redact", "modify"} and decision.modified_content is not None and not decision.unsupported_action:
+            if len(req.body.messages) != 1:
+                reason = "Cannot safely map DeepKeep replacement across multiple messages."
+                return {"action": {"body": reason, "status_code": 403, "reason": reason}}
             body = _replace_last_content(req.body, decision.modified_content)
             return {"action": {"body": body.model_dump(), "reason": decision.reason}}
         if decision.unsupported_action:
@@ -141,7 +144,10 @@ def create_app(client: DeepKeepClient | None = None) -> FastAPI:
         result = deepkeep_client.post_moderate(original_text)
         decision = _decision(result)
 
-        if decision.action in {"redact", "modify"} and decision.modified_content is not None:
+        if decision.action in {"redact", "modify"} and decision.modified_content is not None and not decision.unsupported_action:
+            if len(req.body.choices) != 1:
+                reason = "Cannot safely map DeepKeep replacement across multiple choices."
+                return {"action": {"body": _clear_choices(req.body).model_dump(), "reason": reason}}
             body = _replace_last_choice_content(req.body, decision.modified_content)
             return {"action": {"body": body.model_dump(), "reason": decision.reason}}
         if decision.action == "block" or decision.unsupported_action:
@@ -162,44 +168,57 @@ class Decision(BaseModel):
 
 
 def _decision(result: dict[str, Any]) -> Decision:
+    invalid = Decision(action="block", reason="Invalid DeepKeep moderation response.")
+    if not isinstance(result, dict) or not isinstance(result.get("verbosity"), list):
+        return invalid
     selected: str | None = None
     unsupported: str | None = None
     reason = "DeepKeep allowed this content."
 
-    for item in result.get("verbosity", []):
-        details = item.get("details", {}) if isinstance(item, dict) else {}
+    unsafe_replacement = False
+    for item in result["verbosity"]:
+        if not isinstance(item, dict) or not isinstance(item.get("details"), dict):
+            return invalid
+        details = item["details"]
         action = details.get("guardrail_action")
         if action is None:
             continue
-        if action not in ACTION_PRIORITY:
+        if not isinstance(action, str) or action not in ACTION_PRIORITY:
             unsupported = str(action)
             continue
         if selected is None or ACTION_PRIORITY[action] > ACTION_PRIORITY[selected]:
             selected = action
             reason = details.get("message") or details.get("reason") or item.get("message") or item.get("name") or reason
+        if action in {"redact", "modify"}:
+            modified = details.get("modified")
+            if not isinstance(modified, list) or not modified or any(
+                not isinstance(value, dict) or not isinstance(value.get("content"), str) for value in modified
+            ):
+                unsafe_replacement = True
+
+    if unsafe_replacement and selected != "block":
+        return Decision(action="block", reason="DeepKeep requested replacement without valid modified content.")
 
     return Decision(
         action=selected,
         reason=reason,
         modified_content=_modified_content(result),
-        unsupported_action=unsupported if selected is None else None,
+        unsupported_action=unsupported,
     )
 
 
 def _modified_content(result: dict[str, Any]) -> str | None:
     modified_content: str | None = None
     for item in result.get("verbosity", []):
-        details = item.get("details", {}) if isinstance(item, dict) else {}
-        for modified in details.get("modified", []):
-            content = modified.get("content") if isinstance(modified, dict) else None
-            if isinstance(content, str):
-                modified_content = content
-    if modified_content is not None:
-        return modified_content
-    inputs = result.get("inputs", [])
-    if inputs and isinstance(inputs[0], dict) and isinstance(inputs[0].get("content"), str):
-        return inputs[0]["content"]
-    return None
+        details = item["details"]
+        action = details.get("guardrail_action")
+        if isinstance(action, str) and action in {"redact", "modify"}:
+            modified = details.get("modified")
+            if isinstance(modified, list):
+                for value in modified:
+                    if isinstance(value, dict) and isinstance(value.get("content"), str):
+                        modified_content = value["content"]
+    return modified_content
 
 
 def _join_messages(messages: list[Message]) -> str:
