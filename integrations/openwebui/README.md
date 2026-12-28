@@ -6,11 +6,16 @@ Source: [integrations/openwebui](https://github.com/Deepkeepai/deepkeep-integrat
 
 Community listing: [DeepKeep AI Firewall](https://openwebui.com/posts/11544def-a732-4f5a-bb04-8df2e9fedd7e).
 Its embedded version 0.1.1 was verified to match the historical pre-hardening filter
-source. The working-tree safety changes are not yet published to that listing;
-existing installed filter copies must be updated after a new version is released.
+source. The safety fixes are published in the
+[0.1.2 release](https://github.com/Deepkeepai/deepkeep-integrations/releases/tag/openwebui/v0.1.2),
+and in the existing marketplace listing, whose saved code was publicly verified.
+Upgrade existing filter
+functions with the release's `deepkeep_openwebui_filter.py` asset, retaining your
+valve configuration privately; do not create duplicate functions for an upgrade.
 Its repository link now points here. The historical
 [v0.1.1 release](https://github.com/Deepkeepai/openwebui-deepkeep/releases/tag/v0.1.1)
-remains the historical Release URL; it does not contain the unreleased safety changes.
+does not contain these fixes. The listing now uses the 0.1.2 code and Release URL;
+see [verification details](COMMUNITY_LISTING.md).
 
 ```bash
 git clone https://github.com/Deepkeepai/deepkeep-integrations.git

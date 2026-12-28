@@ -2,7 +2,7 @@
 
 DeepKeep AI Firewall custom guardrails for Pydantic AI.
 
-**Unreleased safety behavior:** empty-string replacements remain empty, and
+**Safety behavior in 0.1.2:** empty-string replacements remain empty, and
 incomplete redact/modify decisions block. Replacement requires exactly one
 string-valued content part in the evaluated scope. Multi-message, multi-part,
 list-valued, or mixed text/tool-call replacements block rather than retaining

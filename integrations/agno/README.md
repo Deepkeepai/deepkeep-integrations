@@ -2,7 +2,7 @@
 
 DeepKeep AI Firewall custom guardrails for Agno.
 
-**Unreleased safety behavior:** incomplete redact/modify decisions block, even
+**Safety behavior in 0.1.3:** incomplete redact/modify decisions block, even
 when transport errors are configured fail-open. Empty replacements are valid.
 Replacement text must be explicit modified content, not echoed input.
 

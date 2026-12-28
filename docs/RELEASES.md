@@ -3,6 +3,117 @@
 Only releases listed here have been published and checked. Prepared versions,
 Git tags, and successful CI alone are not evidence of registry publication.
 
+## Security Releases — 2026-12-28
+
+The owner approved publication after security PRs #7 and #8 merged. All six new
+annotated tags below resolve to `5d24cb848ae05cf1da59a276f7a797aec7b3c973`.
+No historical tags or versions were moved or reused. Main
+[CI](https://github.com/Deepkeepai/deepkeep-integrations/actions/runs/52250178799)
+and [CodeQL](https://github.com/Deepkeepai/deepkeep-integrations/actions/runs/52250177839)
+passed. Behavior changes are described in [GUARDRAIL_HARDENING.md](GUARDRAIL_HARDENING.md).
+
+### Python Publications
+
+| Distribution / PyPI | Tag | Successful release run | Environment |
+| --- | --- | --- | --- |
+| [strands-deepkeep 0.1.2](https://pypi.org/project/strands-deepkeep/0.1.2/) | `strands/v0.1.2` | [52252520041](https://github.com/Deepkeepai/deepkeep-integrations/actions/runs/52252520041) | `release-strands` |
+| [agno-deepkeep 0.1.3](https://pypi.org/project/agno-deepkeep/0.1.3/) | `agno/v0.1.3` | [52252524664](https://github.com/Deepkeepai/deepkeep-integrations/actions/runs/52252524664) | `release-agno` |
+| [crewai-tools-deepkeep 0.1.4](https://pypi.org/project/crewai-tools-deepkeep/0.1.4/) | `crewai/v0.1.4` | [52252528342](https://github.com/Deepkeepai/deepkeep-integrations/actions/runs/52252528342) | `release-crewai` |
+| [pydantic-ai-deepkeep 0.1.2](https://pypi.org/project/pydantic-ai-deepkeep/0.1.2/) | `pydantic-ai/v0.1.2` | [52252532382](https://github.com/Deepkeepai/deepkeep-integrations/actions/runs/52252532382) | `release-pydantic-ai` |
+
+All four used existing OIDC publishers, manual dispatch on `main`, and protected
+main-only environments. Owner-authorized CLI approvals were recorded. The global
+`MONOREPO_PUBLISHING_ENABLED` gate was closed after all validation jobs passed,
+before approving deployment, and reconfirmed `false` after publication.
+
+All eight artifacts were independently downloaded and hashed. All own-module
+Python files in both wheels and sdists matched the approved commit byte-for-byte:
+2 files per Strands artifact, 3 Agno, 5 CrewAI, and 3 Pydantic AI.
+
+| Artifact | Uploaded UTC on 2026-12-28 | SHA-256 |
+| --- | --- | --- |
+| `strands_deepkeep-0.1.2-py3-none-any.whl` | `08:01:35.559054Z` | `30f0d2f3b48235390ef31e9e13eae960863c498abc615b9a6abed86deb56dd13` |
+| `strands_deepkeep-0.1.2.tar.gz` | `08:01:36.544417Z` | `9a0ea65062ab22a6857248a2dafec3bbfbdf30b74621dc546b997d97a15288ce` |
+| `agno_deepkeep-0.1.3-py3-none-any.whl` | `08:01:38.885583Z` | `a45540f54f33456e12e59de5e4d989f82c64f642816243bb795b3370ee4d4688` |
+| `agno_deepkeep-0.1.3.tar.gz` | `08:01:39.834308Z` | `39b243ada9d2bdf2174dcbd664765513c0a3d6066e61b1ea5300c4c9b28b93c2` |
+| `crewai_tools_deepkeep-0.1.4-py3-none-any.whl` | `08:01:42.939250Z` | `790b47552b94c0c3faa945a9bafbef8df17c1add1658869025a10ee73bda5c62` |
+| `crewai_tools_deepkeep-0.1.4.tar.gz` | `08:01:44.022954Z` | `0f8a880eaef58610aa543164477d6e3e746f0272b4ffd0d3c67bb78b859de56a` |
+| `pydantic_ai_deepkeep-0.1.2-py3-none-any.whl` | `08:01:33.814512Z` | `acb42cc25a3c045b0282586ac5c036b063a92726330f92d48307c463cceda790` |
+| `pydantic_ai_deepkeep-0.1.2.tar.gz` | `08:01:34.826945Z` | `f18164d34057b5d1f63b69f75442f668b5f12df96419263eedade759f8587a4b` |
+
+`pypi-attestations==0.0.31` cryptographically verified all eight publish
+attestations against `https://github.com/Deepkeepai/deepkeep-integrations`.
+For each filename above, the verification command was:
+
+```text
+python -I -m pypi_attestations verify pypi --repository https://github.com/Deepkeepai/deepkeep-integrations pypi:<filename>
+```
+
+Public Integrity API publisher metadata also matched the repository,
+`release.yml`, and the package-specific environment above. Environment names are
+not asserted as signed certificate claims. These are publish attestations, not
+proof of reproducible builds or signed tags; downloaded sdists were not rebuilt.
+Initial verification attempts hit incomplete shared local tool-cache entries.
+Verification succeeded with fresh official dependencies copied into an isolated
+verifier environment; no signature checks were bypassed or global cache deleted.
+
+Fresh Python 3.12.16 environments installed the published wheels from PyPI.
+Versions and import locations were checked outside the source checkout;
+`uv pip check` passed for all four. Isolated installed-wheel regression results:
+
+| Package | Passed | Skipped |
+| --- | ---: | ---: |
+| Strands | 21 | 0 |
+| Agno | 35 | 0 |
+| CrewAI | 30 | 0 |
+| Pydantic AI | 42 | 0 |
+| Total | 128 | 0 |
+
+### Agentgateway 0.1.1
+
+- Image: `ghcr.io/deepkeepai/agentgateway-deepkeep-webhook:0.1.1`.
+- Tag: `agentgateway/v0.1.1`.
+- Successful release: [52252536081](https://github.com/Deepkeepai/deepkeep-integrations/actions/runs/52252536081),
+  with owner-authorized approval of `release-agentgateway`.
+- Unused-version preflight and matching-digest postflight passed.
+- Both `0.1.1` and `latest` resolved to
+  `sha256:7fa4a165aac17944ed0f79524eb63a3fda5c6dab2627f9a1ed539d42df9a0a41`.
+- Previous `latest`, retained as a rollback reference:
+  `sha256:a21ac055ca8603c63ea9e93979f4532b302c7b9a4cf1e69607549a877ddd909a`.
+  Registry retention is not guaranteed; no rollback was performed.
+- Independent read-only [verification run 52253305509](https://github.com/Deepkeepai/deepkeep-integrations/actions/runs/52253305509)
+  passed authenticated digest checks, immutable pull, isolated startup, and
+  `/healthz`. This is not live moderation or deployed gateway enforcement
+  verification. No cryptographic container-attestation verification is claimed.
+
+### Open WebUI Filter 0.1.2
+
+- Tag: `openwebui/v0.1.2`.
+- [GitHub release](https://github.com/Deepkeepai/deepkeep-integrations/releases/tag/openwebui/v0.1.2),
+  published `2026-12-28T08:01:47Z`.
+- [Filter asset](https://github.com/Deepkeepai/deepkeep-integrations/releases/download/openwebui/v0.1.2/deepkeep_openwebui_filter.py):
+  `deepkeep_openwebui_filter.py`, 9,802 bytes, asset ID `957069465`.
+- Downloaded asset exactly matched tagged source; SHA-256:
+  `60b20358b7a4fb7dc5a9e444651b3a8f1a58b7e5d439ef6c43d03972372d67e0`.
+- The original publisher subsequently signed in and the existing marketplace
+  listing was updated at `2026-12-28T08:45:46Z`. An unauthenticated official API
+  read verified the public saved code byte-for-byte against the tagged source
+  and hash above, the unchanged monorepo Repository URL, and the new 0.1.2 Release
+  URL. No duplicate listing was created.
+  [Listing details](../integrations/openwebui/COMMUNITY_LISTING.md).
+
+Existing installations require explicit upgrades; publication does not update
+installed packages, deployed images, or copied filters. The tests use mocked
+moderation data, not live DeepKeep/model services. No streaming-enforcement or
+licensed Kong validation is claimed. No npm publication, standalone n8n publisher
+change, registry-permission change, or token revocation occurred.
+
+## Historical Release Records
+
+The records below retain the state and evidence at their original release dates.
+Later upstream acceptance and archival status are recorded in the current
+[upstream summary](UPSTREAM_UPDATES.md) and [retirement record](LEGACY_RETIREMENT.md).
+
 ## strands-deepkeep 0.1.1
 
 - PyPI: https://pypi.org/project/strands-deepkeep/0.1.1/

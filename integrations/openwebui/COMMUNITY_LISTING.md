@@ -6,10 +6,17 @@ Edit page: https://openwebui.com/posts/11544def-a732-4f5a-bb04-8df2e9fedd7e/edit
 
 The listing is published under `@gilharel11159626bf`. The publisher updated its
 Repository URL to the monorepo directory; the official public API confirms the
-saved update at 2026-11-09 08:43:47 UTC. The embedded code is still version 0.1.1
-and matches this repository. The original v0.1.1 GitHub release remains valid and
-should remain the Release URL; no replacement Open WebUI release was created here.
-The assistant verified public data only and did not use an authenticated editor.
+saved update at 2026-11-09 08:43:47 UTC. Version 0.1.2 was published on 2026-12-28 as
+a [GitHub release](https://github.com/Deepkeepai/deepkeep-integrations/releases/tag/openwebui/v0.1.2).
+The original v0.1.1 release remains valid as history, but does not contain these
+fixes. The first listing edit attempt required sign-in and the handoff timed out.
+The original publisher subsequently signed in; the existing listing was updated
+at **2026-12-28 08:45:46 UTC**. An unauthenticated read of the
+[official public API](https://api.openwebui.com/api/v1/posts/11544def-a732-4f5a-bb04-8df2e9fedd7e)
+verified the saved 9,802-byte filter exactly matches tagged 0.1.2 source, SHA-256
+`60b20358b7a4fb7dc5a9e444651b3a8f1a58b7e5d439ef6c43d03972372d67e0`.
+The monorepo Repository URL and new 0.1.2 Release URL were also verified.
+No duplicate listing was created. Installed function copies still require upgrades.
 
 ## If The Edit Link Returns Home
 
@@ -22,23 +29,34 @@ confirms this account is separate from a self-hosted Open WebUI account.
 
 After signing in, use the Community page's Profile navigation to check that the
 account is `@gilharel11159626bf`, then retry the edit link above. Authenticated
-editor controls have not been inspected, so do not assume a particular tab or
-form label. Do not create a duplicate account/listing to work around an edit issue.
+editor controls may change, so do not assume a particular tab or form label.
+Do not create a duplicate account/listing to work around an edit issue.
 
 If the correct publisher account still redirects home, ask through the
 [official Discord](https://discord.gg/5rJgQTnV4s) for the supported editor or
 website-bug reporting route. A dedicated website issue tracker/channel was not
 verified. Include the public post ID and redirect behavior, but no credentials.
 
-## Minimal Migration Edit
+## Completed 0.1.2 Security Update
 
-The Repository link below is now updated. The Raw Function URL is optional.
-Preserve the embedded function and version:
-the published 0.1.1 code matches the migrated source. Keep the existing
-`https://github.com/Deepkeepai/openwebui-deepkeep/releases/tag/v0.1.1` link as a
-historical release reference; the monorepo has not published a replacement release.
-Do not create a duplicate listing. The fuller text below is available if the
-publisher wants to refresh the description separately.
+The following update was completed and publicly verified after private sign-in
+as the original publisher; retain this checklist for reference:
+
+1. Edit this existing listing; do not create a duplicate.
+2. Replace its complete embedded code with the
+   [published filter asset](https://github.com/Deepkeepai/deepkeep-integrations/releases/download/openwebui/v0.1.2/deepkeep_openwebui_filter.py).
+   Its header is 0.1.2; SHA-256 is
+   `60b20358b7a4fb7dc5a9e444651b3a8f1a58b7e5d439ef6c43d03972372d67e0`.
+3. Keep the Repository URL below. Set the Release URL to
+   `https://github.com/Deepkeepai/deepkeep-integrations/releases/tag/openwebui/v0.1.2`.
+   Do not relabel or remove the historical standalone v0.1.1 release.
+4. Save and reload the public listing. Verify the saved code exactly matches the
+   tagged source/release asset and check both saved URLs.
+5. Tell users to update their installed function copies; listing publication
+   alone does not update them. Keep valve values and API keys private.
+
+The Raw Function URL is optional. The text below is available for description
+updates; local mocked tests do not establish live deployment or streaming enforcement.
 
 ## Title
 
