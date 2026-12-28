@@ -19,6 +19,7 @@ jobs:
       python: ${{ steps.matrix.outputs.python }}
       agentgateway: ${{ steps.filter.outputs.agentgateway }}
       kong: ${{ steps.filter.outputs.kong }}
+      cursor: ${{ steps.filter.outputs.cursor }}
     steps:
       - uses: actions/checkout@v4
       - uses: dorny/paths-filter@v3
@@ -51,6 +52,10 @@ jobs:
               - 'scripts/**'
             kong:
               - 'integrations/kong/**'
+              - '.github/**'
+              - 'scripts/**'
+            cursor:
+              - 'integrations/cursor/**'
               - '.github/**'
               - 'scripts/**'
       - uses: actions/github-script@v7
@@ -129,10 +134,31 @@ jobs:
       - name: Test embedded guardrails in LuaJIT
         run: python -m pytest integrations/kong/tests
 
+  cursor:
+    needs: changes
+    if: needs.changes.outputs.cursor == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integrations/cursor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: integrations/cursor/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm run build:plugin
+      - run: npm test
+      - name: Require the checked-in plugin to match the build
+        run: git diff --exit-code -- cursor-plugin/
+
   status:
     name: CI status
     if: always()
-    needs: [changes, tooling, python, container, kong]
+    needs: [changes, tooling, python, container, kong, cursor]
     runs-on: ubuntu-latest
     steps:
       - name: Require successful or intentionally skipped jobs
